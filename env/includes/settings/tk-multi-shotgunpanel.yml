@@ -12,6 +12,7 @@
 
 includes:
 - ../app_locations.yml
+- ../unreal/settings/tk-multi-shotgunpanel.yml
 
 ################################################################################
 
@@ -90,6 +91,8 @@ settings.tk-multi-shotgunpanel.maya:
       filters: {published_file_type: Image}
     - actions: [reference, import]
       filters: {published_file_type: Maya Scene}
+    - actions: [reference, import]
+      filters: {published_file_type: Maya FBX}
     - actions: [texture_node, image_plane]
       filters: {published_file_type: Photoshop Image}
     - actions: [texture_node, image_plane]
@@ -98,6 +101,8 @@ settings.tk-multi-shotgunpanel.maya:
       filters: {published_file_type: Texture}
     - actions: [udim_texture_node]
       filters: {published_file_type: UDIM Image}
+    - actions: [reference, import]
+      filters: {published_file_type: Unreal FBX}
     - actions: [publish_clipboard]
       filters: {}
     Task:
@@ -224,6 +229,9 @@ settings.tk-multi-shotgunpanel.photoshop:
     - actions: [quicktime_clipboard, sequence_clipboard, add_to_playlist]
       filters: {}
   location: "@apps.tk-multi-shotgunpanel.location"
+
+# unreal
+settings.tk-multi-shotgunpanel.unreal: "@settings.tk-multi-shotgunpanel.unreal"
 
 # after effects
 settings.tk-multi-shotgunpanel.aftereffects:

@@ -69,6 +69,10 @@ engines.tk-shotgun.location:
   type: app_store
   name: tk-shotgun
   version: v0.11.4
+engines.tk-unreal.location:
+  type: app_store
+  name: tk-unreal
+  version: v1.3.1
 engines.tk-vred.location:
   type: app_store
   name: tk-vred

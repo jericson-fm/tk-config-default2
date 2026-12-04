@@ -20,7 +20,7 @@
 # this file. For more information, see the Shotgun Pipeline Toolkit Documentation.
 
 
-
+include: ../env/includes/unreal/templates.yml
 #
 # The keys section contains the definitions for all the different keys that are being
 # used by Sgtk. A key is a magic token that is replaced by a value at runtime, for example
