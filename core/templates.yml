@@ -29,6 +29,8 @@ include: ../env/includes/unreal/templates.yml
 keys:
     Sequence:
         type: str
+    Scene:
+        type: str
     Shot:
         type: str
     Step:
@@ -55,6 +57,13 @@ keys:
         type: int
     height:
         type: int
+    maya_extension:
+        type: str
+        choices:
+            ma: Maya Ascii (.ma)
+            mb: Maya Binary (.mb)
+        default: ma
+        alias: extension
     segment_name:
         type: str
 
@@ -181,9 +190,10 @@ paths:
     #
     # These don't require the standard formatting (with definition and root_name) because they
     # will be set within each template that uses the alias.
-    shot_root: sequences/{Sequence}/{Shot}/{Step}
+    sequence_root: seq/{Sequence}
+    scene_root: '@sequence_root/{Scene}'
+    shot_root: '@scene_root/shots/{Shot}/{Step}''
     asset_root: assets/{sg_asset_type}/{Asset}/{Step}
-    sequence_root: sequences/{Sequence}
 
 
     ##########################################################################################
@@ -212,6 +222,54 @@ paths:
     ##########################################################################################
     # Sequence level paths
     #
+
+
+    ##########################################################################################
+    # Scene level paths
+    #
+    # define the location of a work area
+
+
+    #
+    # Maya
+    #
+
+    # define the location of a work area
+    scene_work_area_maya:
+        definition: '@scene_root/work/maya'
+    # define the location of a publish area
+    scene_publish_area_maya:
+        definition: '@scene_root/publish/maya'
+    # The location of WIP files
+    maya_scene_work:
+        definition: '@scene_root/work/maya/{scene_naming_convention}.v{version}.{maya_extension}'
+    # The location of backups of WIP files
+    maya_scene_snapshot:
+        definition: '@scene_root/work/maya/snapshots/{scene_naming_convention}.v{version}.{timestamp}.{maya_extension}'
+    # The location of published maya files
+    maya_scene_publish:
+        definition: '@scene_root/publish/maya/{scene_naming_convention}.v{version}.{maya_extension}'
+
+
+    #
+    # Motionbuilder
+    #
+
+    # define the location of a work area
+    scene_work_area_mobu:
+        definition: '@scene_root/work/mobu'
+    # define the location of a publish area
+    scene_publish_area_mobu:
+        definition: '@scene_root/publish/mobu'
+    # The location of WIP files
+    mobu_scene_work:
+        definition: '@scene_root/work/mobu/{scene_naming_convention}.v{version}.fbx'
+    # The location of backups of WIP files
+    mobu_scene_snapshot:
+        definition: '@scene_root/work/mobu/snapshots/{scene_naming_convention}.v{version}.{timestamp}.fbx'
+    # The location of published mobu files
+    mobu_scene_publish:
+        definition: '@scene_root/publish/mobu/{scene_naming_convention}.v{version}.fbx'
 
 
     ##########################################################################################
@@ -298,13 +356,13 @@ paths:
         definition: '@shot_root/publish/maya'
     # The location of WIP files
     maya_shot_work:
-        definition: '@shot_root/work/maya/{name}.v{version}.{maya_extension}'
+        definition: '@shot_root/work/maya/{shot_naming_convention}.v{version}.{maya_extension}'
     # The location of backups of WIP files
     maya_shot_snapshot:
-        definition: '@shot_root/work/maya/snapshots/{name}.v{version}.{timestamp}.{maya_extension}'
+        definition: '@shot_root/work/maya/snapshots/{shot_naming_convention}.v{version}.{timestamp}.{maya_extension}'
     # The location of published maya files
     maya_shot_publish:
-        definition: '@shot_root/publish/maya/{name}.v{version}.{maya_extension}'
+        definition: '@shot_root/publish/maya/{shot_naming_convention}.v{version}.{maya_extension}'
 
 
     #
@@ -709,6 +767,9 @@ paths:
 #
 
 strings:
+    scene_naming_convention: '{Scene}_{Step}'
+    shot_naming_convention: '{Shot}_{Step}'
+    asset_naming_convention: '{Asset}_{Step}'
 
     # when a review Version in Shotgun is created inside of Nuke, this is the
     # name that is being given to it (the code field)
