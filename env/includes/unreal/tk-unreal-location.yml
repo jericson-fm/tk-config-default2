@@ -5,7 +5,6 @@
 
 
 tk-unreal.location:
-  version: v1.3.1
-  type: github_release
-  organization: ue4plugins
-  repository: tk-unreal
+  type: git_branch
+  branch: main
+  path: git@github.com:jericson-fm/tk-unreal.git
