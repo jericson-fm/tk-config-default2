@@ -190,10 +190,10 @@ paths:
     #
     # These don't require the standard formatting (with definition and root_name) because they
     # will be set within each template that uses the alias.
-    sequence_root: seq/{Sequence}
+    sequence_root: 'seq/{Sequence}'
     scene_root: '@sequence_root/{Scene}'
-    shot_root: '@scene_root/shots/{Shot}/{Step}''
-    asset_root: assets/{sg_asset_type}/{Asset}/{Step}
+    shot_root: '@scene_root/shots/{Shot}/{Step}'
+    asset_root: 'assets/{sg_asset_type}/{Asset}/{Step}'
 
 
     ##########################################################################################
