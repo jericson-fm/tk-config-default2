@@ -174,33 +174,6 @@ keys:
 
 
 #
-# The strings section is similar to the paths section - but rather than defining paths
-# on disk, it contains a list of strings. Strings are typically used when you want to be
-# able to configure the way data is written to shotgun - it may be the name field for a
-# review version or the formatting of a publish.
-#
-
-strings:
-    scene_naming_convention: '{Scene}_{Step}'
-    shot_naming_convention: '{Shot}_{Step}'
-    asset_naming_convention: '{Asset}_{Step}'
-
-    # when a review Version in Shotgun is created inside of Nuke, this is the
-    # name that is being given to it (the code field)
-    nuke_shot_version_name: "{Shot}_{name}_{nuke.output}_v{version}.{iteration}"
-    nuke_quick_shot_version_name: "{Shot}_{name}_quick_{iteration}"
-
-    nuke_asset_version_name: "{Asset}_{name}_{nuke.output}_v{version}.{iteration}"
-    nuke_quick_asset_version_name: "{Asset}_{name}_quick_{iteration}"
-
-    # defines how the {tk_version} token in Hiero gets formatted back to tk.
-    hiero_version: "{version}"
-
-    # define how new Mari projects should be named
-    mari_asset_project_name: "{mari.project_name} - Asset {asset_name}, {task_name}"
-
-
-#
 # The paths section contains all the the key locations where files are to be stored
 # by Sgtk Apps. Each path is made up of several keys (like {version} or {shot}) and
 # these are defined in the keys section above.
@@ -269,13 +242,13 @@ paths:
         definition: '@scene_root/publish/maya'
     # The location of WIP files
     maya_scene_work:
-        definition: '@scene_root/work/maya/{scene_naming_convention}.v{version}.{maya_extension}'
+        definition: '@scene_root/work/maya/@scene_naming_convention.v{version}.{maya_extension}'
     # The location of backups of WIP files
     maya_scene_snapshot:
-        definition: '@scene_root/work/maya/snapshots/{scene_naming_convention}.v{version}.{timestamp}.{maya_extension}'
+        definition: '@scene_root/work/maya/snapshots/@scene_naming_convention.v{version}.{timestamp}.{maya_extension}'
     # The location of published maya files
     maya_scene_publish:
-        definition: '@scene_root/publish/maya/{scene_naming_convention}.v{version}.{maya_extension}'
+        definition: '@scene_root/publish/maya/@scene_naming_convention.v{version}.{maya_extension}'
 
 
     #
@@ -290,13 +263,13 @@ paths:
         definition: '@scene_root/publish/mobu'
     # The location of WIP files
     mobu_scene_work:
-        definition: '@scene_root/work/mobu/{scene_naming_convention}.v{version}.fbx'
+        definition: '@scene_root/work/mobu/@scene_naming_convention.v{version}.fbx'
     # The location of backups of WIP files
     mobu_scene_snapshot:
-        definition: '@scene_root/work/mobu/snapshots/{scene_naming_convention}.v{version}.{timestamp}.fbx'
+        definition: '@scene_root/work/mobu/snapshots/@scene_naming_convention.v{version}.{timestamp}.fbx'
     # The location of published mobu files
     mobu_scene_publish:
-        definition: '@scene_root/publish/mobu/{scene_naming_convention}.v{version}.fbx'
+        definition: '@scene_root/publish/mobu/@scene_naming_convention.v{version}.fbx'
 
 
     ##########################################################################################
@@ -383,13 +356,13 @@ paths:
         definition: '@shot_root/publish/maya'
     # The location of WIP files
     maya_shot_work:
-        definition: '@shot_root/work/maya/{shot_naming_convention}.v{version}.{maya_extension}'
+        definition: '@shot_root/work/maya/@shot_naming_convention.v{version}.{maya_extension}'
     # The location of backups of WIP files
     maya_shot_snapshot:
-        definition: '@shot_root/work/maya/snapshots/{shot_naming_convention}.v{version}.{timestamp}.{maya_extension}'
+        definition: '@shot_root/work/maya/snapshots/@shot_naming_convention.v{version}.{timestamp}.{maya_extension}'
     # The location of published maya files
     maya_shot_publish:
-        definition: '@shot_root/publish/maya/{shot_naming_convention}.v{version}.{maya_extension}'
+        definition: '@shot_root/publish/maya/@shot_naming_convention.v{version}.{maya_extension}'
 
 
     #
@@ -784,3 +757,30 @@ paths:
     # define the location of the published renderings for an image sequence
     vred_asset_render_sequence_publish:
         definition: '@asset_root/publish/images/{name}/v{version}/{Asset}_{name}_v{version}[-{vred.render_pass}]-{vred.frame}.{vred.render_extension}'
+
+
+#
+# The strings section is similar to the paths section - but rather than defining paths
+# on disk, it contains a list of strings. Strings are typically used when you want to be
+# able to configure the way data is written to shotgun - it may be the name field for a
+# review version or the formatting of a publish.
+#
+
+strings:
+    scene_naming_convention: '{Scene}_{Step}'
+    shot_naming_convention: '{Shot}_{Step}'
+    asset_naming_convention: '{Asset}_{Step}'
+
+    # when a review Version in Shotgun is created inside of Nuke, this is the
+    # name that is being given to it (the code field)
+    nuke_shot_version_name: "{Shot}_{name}_{nuke.output}_v{version}.{iteration}"
+    nuke_quick_shot_version_name: "{Shot}_{name}_quick_{iteration}"
+
+    nuke_asset_version_name: "{Asset}_{name}_{nuke.output}_v{version}.{iteration}"
+    nuke_quick_asset_version_name: "{Asset}_{name}_quick_{iteration}"
+
+    # defines how the {tk_version} token in Hiero gets formatted back to tk.
+    hiero_version: "{version}"
+
+    # define how new Mari projects should be named
+    mari_asset_project_name: "{mari.project_name} - Asset {asset_name}, {task_name}"
