@@ -18,13 +18,6 @@ import re
 from sgtk import get_hook_baseclass
 
 
-_SIX_IMPORT_WARNING = (
-    "Unable to import six.moves from tk-core, this can happen "
-    "if an old version of tk-core < 0.19.1 is used in a site "
-    "pipeline configuration. Falling back on using urllib2."
-)
-
-
 class Bootstrap(get_hook_baseclass()):
     """
     Override the bootstrap core hook to cache some bundles ourselves.
@@ -73,17 +66,8 @@ class Bootstrap(get_hook_baseclass()):
 
         :param descriptor: Descriptor of the bundle that needs to be cached.
         """
-        # This logic can be removed once we can assume tk-core is > v0.19.1 not
-        # just in configs but also in the bundled Shotgun.app.
-        try:
-            from tank_vendor.six.moves.urllib import request as url2
-            from tank_vendor.six.moves.urllib import error as error_url2
-        except ImportError as e:
-            self.logger.warning(_SIX_IMPORT_WARNING)
-            self.logger.debug("%s" % e, exc_info=True)
-            # Fallback on using urllib2
-            import urllib2 as url2
-            import urllib2 as error_url2
+        import urllib.request
+        import urllib.error
 
         descd = descriptor.get_dict()
         version = descriptor.version
@@ -96,21 +80,22 @@ class Bootstrap(get_hook_baseclass()):
         try:
             if self.shotgun.config.proxy_handler:
                 # Re-use proxy settings from the Shotgun connection
-                opener = url2.build_opener(
+                urllib.request.build_opener
+                opener = urllib.request.build_opener(
                     self.shotgun.config.proxy_handler,
                 )
-                url2.install_opener(opener)
+                urllib.request.install_opener(opener)
 
             # Retrieve the release from the tag
             url = "https://api.github.com/repos/%s/releases/tags/%s" % (name, version)
-            request = url2.Request(url)
+            request = urllib.request.Request(url)
             # Add the authorization token if we have one (private repos)
             if token:
                 request.add_header("Authorization", "token %s" % token)
             request.add_header("Accept", "application/vnd.github.v3+json")
             try:
-                response = url2.urlopen(request)
-            except error_url2.URLError as e:
+                response = urllib.request.urlopen(request)
+            except urllib.error.URLError as e:
                 if hasattr(e, "code"):
                     if e.code == 404:
                         self.logger.error("Release %s does not exists" % version)
@@ -205,44 +190,39 @@ class Bootstrap(get_hook_baseclass()):
                             exist.
         :param str token: A Github OAuth or personal token.
         """
-        try:
-            from tank_vendor.six.moves.urllib import request as url2
-        except ImportError as e:
-            self.logger.warning(_SIX_IMPORT_WARNING)
-            self.logger.debug("%s" % e, exc_info=True)
-            # Fallback on using urllib2
-            import urllib2 as url2
+        import urllib.request
+
         # If we have a token use a basic auth handler
         # just a http handler otherwise
         if token:
-            passman = url2.HTTPPasswordMgrWithDefaultRealm()
+            passman = urllib.request.HTTPPasswordMgrWithDefaultRealm()
             passman.add_password(
                 None,
                 asset["url"],
                 token,
                 token
             )
-            auth_handler = url2.HTTPBasicAuthHandler(passman)
+            auth_handler = urllib.request.HTTPBasicAuthHandler(passman)
         else:
-            auth_handler = url2.HTTPHandler()
+            auth_handler = urllib.request.HTTPHandler()
 
         if self.shotgun.config.proxy_handler:
             # Re-use proxy settings from the Shotgun connection
-            opener = url2.build_opener(
+            opener = urllib.request.build_opener(
                 self.shotgun.config.proxy_handler,
                 auth_handler
             )
         else:
-            opener = url2.build_opener(auth_handler)
+            opener = urllib.request.build_opener(auth_handler)
 
-        url2.install_opener(opener)
-        request = url2.Request(asset["url"])
+        urllib.request.install_opener(opener)
+        request = urllib.request.Request(asset["url"])
         if token:
             # We will be redirected and the Auth shouldn't be in the header
             # for the redirection.
             request.add_unredirected_header("Authorization", "token %s" % token)
         request.add_header("Accept", "application/octet-stream")
-        response = url2.urlopen(request)
+        response = urllib.request.urlopen(request)
         if not os.path.exists(destination):
             self.logger.info("Creating %s" % destination)
             os.makedirs(destination)
