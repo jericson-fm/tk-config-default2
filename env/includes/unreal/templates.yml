@@ -55,6 +55,10 @@ paths:
     # No context info used in template, developers expected to further customize
     unreal.asset_publish:
         definition: 'assets/unrealdemo/exports/{YYYY}_{MM}_{DD}/{name}.fbx'
+    unreal.shot_sequence_asset:
+        definition: "Content/Cinematics/Sequences/{Sequence}/{Shot}/{Shot}.uasset"
+    unreal.shot_step_sequence_asset:
+        definition: "Content/Cinematics/Sequences/{Sequence}/{Shot}/Subsequences/{Shot}_{Step}.uasset"
 strings:
    # entity-specific templates for importing files into the Unreal content browser
     # template logic is defined in Python, not settings:
